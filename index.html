@@ -45,13 +45,13 @@
               type="text" 
               id="city-search" 
               placeholder="Şehir adı arayın (örn: İstanbul, Ankara, Berlin, London, Tokyo)..." 
-              onkeydown="if(event.key==='Enter') searchCity()"
+              data-vibe-onkeydown="enter|searchCity"
               class="w-full pl-10 pr-4 py-2.5 rounded-lg bg-white border border-mistral-hairline text-sm text-mistral-ink placeholder:text-mistral-stone focus:outline-none focus:border-mistral-orange transition">
             <span class="absolute left-3.5 top-3 text-mistral-stone text-sm"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
           </div>
           <button 
             type="button" 
-            onclick="searchCity()" 
+            data-vibe-onclick="searchCity" 
             class="px-5 py-2.5 rounded-md bg-mistral-orange hover:bg-mistral-orange-deep text-white text-xs font-medium transition shadow-xs flex items-center justify-center gap-1.5 cursor-pointer">
             <span>Ölçümü Getir</span> &rarr;
           </button>
@@ -60,13 +60,13 @@
         <!-- Hızlı Şehirler -->
         <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-mistral-hairline text-xs">
           <span class="text-mistral-stone font-medium mr-1">Popüler Şehirler:</span>
-          <button onclick="loadCity('Istanbul')" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">🇹🇷 İstanbul</button>
-          <button onclick="loadCity('Ankara')" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">🇹🇷 Ankara</button>
-          <button onclick="loadCity('Izmir')" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">🇹🇷 İzmir</button>
-          <button onclick="loadCity('London')" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">🇬🇧 Londra</button>
-          <button onclick="loadCity('Paris')" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">🇫🇷 Paris</button>
-          <button onclick="loadCity('Tokyo')" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">🇯🇵 Tokyo</button>
-          <button onclick="loadCity('New York')" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">🇺🇸 New York</button>
+          <button data-vibe-onclick="loadCity|s:SXN0YW5idWw=" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">🇹🇷 İstanbul</button>
+          <button data-vibe-onclick="loadCity|s:QW5rYXJh" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">🇹🇷 Ankara</button>
+          <button data-vibe-onclick="loadCity|s:SXptaXI=" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">🇹🇷 İzmir</button>
+          <button data-vibe-onclick="loadCity|s:TG9uZG9u" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">🇬🇧 Londra</button>
+          <button data-vibe-onclick="loadCity|s:UGFyaXM=" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">🇫🇷 Paris</button>
+          <button data-vibe-onclick="loadCity|s:VG9reW8=" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">🇯🇵 Tokyo</button>
+          <button data-vibe-onclick="loadCity|s:TmV3IFlvcms=" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">🇺🇸 New York</button>
         </div>
       </div>
 
