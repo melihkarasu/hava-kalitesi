@@ -8,6 +8,56 @@ if (typeof window.saveAppUserData !== 'function') window.saveAppUserData = async
   return window.VibeRuntime ? window.VibeRuntime.storage.set(aid, k, v) : false;
 };
 
+function isHavakaliteStandalone() {
+  if (typeof window !== 'undefined' && window.__VIBE_STANDALONE__ === true) return true;
+  if (typeof window !== 'undefined' && window.VibeRuntime && window.VibeRuntime.isStandalone === true) return true;
+  try {
+    const h = (window.location && window.location.hostname) || '';
+    const p = (window.location && window.location.protocol) || '';
+    return p === 'file:' || h.endsWith('.github.io');
+  } catch (_) { return false; }
+}
+
+async function fetchAqiStandalone(city) {
+  const cleanCity = String(city || 'Istanbul').replace(/[^a-zA-Z0-9çğıöşüÇĞİÖŞÜ\s\-]/g, '').trim().slice(0, 50);
+  if (!cleanCity) return { success: false, error: 'Şehir adı gereklidir' };
+  let lat = null; let lon = null; let displayName = cleanCity;
+  try {
+    const omGeo = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(cleanCity)}&count=1&language=tr&format=json`);
+    if (omGeo.ok) {
+      const g = await omGeo.json();
+      if (g && Array.isArray(g.results) && g.results[0]) {
+        lat = g.results[0].latitude; lon = g.results[0].longitude;
+        displayName = [g.results[0].name, g.results[0].country].filter(Boolean).join(', ');
+      }
+    }
+  } catch (_) {}
+  if (lat === null || lon === null) {
+    const nomRes = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(cleanCity)}&limit=1`);
+    if (nomRes.ok) {
+      const nom = await nomRes.json();
+      if (nom && nom[0]) { lat = nom[0].lat; lon = nom[0].lon; displayName = nom[0].display_name; }
+    }
+  }
+  if (lat === null || lon === null) return { success: false, error: 'Konum bulunamadı' };
+  const aqiRes = await fetch(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}&current=european_aqi,us_aqi,pm10,pm2_5,carbon_monoxide,nitrogen_dioxide,sulphur_dioxide,ozone&hourly=pm2_5,pm10,european_aqi&forecast_days=1`);
+  if (!aqiRes.ok) return { success: false, error: 'Hava kalitesi verisi alınamadı' };
+  const data = await aqiRes.json();
+  const cur = data.current || {};
+  return {
+    success: true, city: cleanCity, displayName, lat, lon,
+    aqi: cur.european_aqi ?? cur.us_aqi ?? 25,
+    usAqi: cur.us_aqi ?? 30,
+    pm25: cur.pm2_5 ?? 0,
+    pm10: cur.pm10 ?? 0,
+    no2: cur.nitrogen_dioxide ?? 0,
+    so2: cur.sulphur_dioxide ?? 0,
+    o3: cur.ozone ?? 0,
+    co: cur.carbon_monoxide ?? 0,
+    hourly: data.hourly || {}
+  };
+}
+
 let aqiChartInstance = null;
 
         function getAqiCategory(aqi) {
@@ -47,8 +97,9 @@ let aqiChartInstance = null;
         async function loadCity(city) {
           try {
             document.getElementById('lbl-city-name').innerText = city.toUpperCase() + ' YÜKLENİYOR...';
-            const res = await fetch(`/api/openaq/latest?city=${encodeURIComponent(city)}`);
-            const data = await res.json();
+            const data = isHavakaliteStandalone()
+              ? await fetchAqiStandalone(city)
+              : await (await fetch(`/api/openaq/latest?city=${encodeURIComponent(city)}`)).json();
             if (!data.success) throw new Error(data.error);
 
             document.getElementById('lbl-city-name').innerText = data.city.toUpperCase();
@@ -66,7 +117,7 @@ let aqiChartInstance = null;
 
             renderAqiChart(data.hourly);
           } catch(err) {
-            alert('Hava kalitesi ölçümü alınamadı: ' + err.message);
+            (window.showToast ? window.showToast('Hava kalitesi ölçümü alınamadı: ' + err.message) : console.warn('Hava kalitesi ölçümü alınamadı: ' + err.message));
           }
         }
 
